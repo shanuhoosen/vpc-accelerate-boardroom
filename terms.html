@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en-ZA" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1f44">
+<title>Terms of use (draft) | Accelerate Boardroom</title>
+<meta name="description" content="Ask a real business decision. A board of AI advisors who know South African business argues it out, and you get one recommendation and one next step. AI guidance, not legal, tax or financial advice.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Accelerate Boardroom: before you bet the business, ask the board">
+<meta property="og:description" content="Twenty AI seats that know South African business. Two argue for, two against, one dissents. One recommendation, one next step.">
+<meta property="og:image" content="./assets/og.jpg">
+<link rel="icon" href="./assets/favicon.png">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: {
+    navy: { DEFAULT:'#0a1f44', 950:'#040d22', 900:'#071634', 800:'#0a1f44', 700:'#13305f', 600:'#1f4580', 500:'#3a5f9a', 400:'#6a86b5', 300:'#9fb3d4' },
+    cyan: { 50:'#ecfeff', 100:'#cffafe', 200:'#a5f3fc', 300:'#67e8f9', 400:'#22d3ee', 500:'#06b6d4', 600:'#0891b2', 700:'#0e7490' },
+    violet: { 300:'#c4b5fd', 400:'#a78bfa', 500:'#8b5cf6', 600:'#7c3aed' },
+    ice: { DEFAULT:'#f3f8fd', 100:'#e8f1fa', 200:'#d6e5f4', 300:'#bcd3eb' }
+  },
+  fontFamily: { display:['Sora','system-ui','sans-serif'], sans:['Inter','system-ui','sans-serif'] }
+} } }
+</script>
+<style>
+  body { font-family:Inter,system-ui,sans-serif; color:#13305f; background:#fff; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,h4,.font-display { font-family:Sora,system-ui,sans-serif; letter-spacing:-.025em; }
+  ::selection { background:#a5f3fc; color:#0a1f44; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(32px) } to { opacity:1; transform:none } }
+  @keyframes floaty { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-10px) } }
+  @keyframes pulseDot { 0% { box-shadow:0 0 0 0 rgba(34,211,238,.55) } 70% { box-shadow:0 0 0 14px rgba(34,211,238,0) } 100% { box-shadow:0 0 0 0 rgba(34,211,238,0) } }
+  @keyframes flow { to { stroke-dashoffset:-60 } }
+  @keyframes spin { to { transform:rotate(360deg) } }
+  @keyframes spinRev { to { transform:rotate(-360deg) } }
+  @keyframes scan { 0% { top:0 } 100% { top:100% } }
+  @keyframes shimmer { 0% { background-position:-200% 0 } 100% { background-position:200% 0 } }
+  @keyframes blink { 0%,100% { opacity:1 } 50% { opacity:.2 } }
+  @keyframes typing { 0%,80%,100% { transform:scale(.6); opacity:.4 } 40% { transform:scale(1); opacity:1 } }
+  .fade-up { animation:fadeUp .9s cubic-bezier(.22,1,.36,1) both; }
+  .d1 { animation-delay:.08s } .d2 { animation-delay:.2s } .d3 { animation-delay:.32s } .d4 { animation-delay:.44s } .d5 { animation-delay:.56s }
+  .reveal { opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+  .reveal.in { opacity:1; transform:none; }
+
+  .grad-text { background:linear-gradient(95deg,#0891b2 0%,#2563eb 50%,#7c3aed 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .grad-text-light { background:linear-gradient(95deg,#67e8f9 0%,#93c5fd 50%,#c4b5fd 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .grad-bg { background:linear-gradient(120deg,#06b6d4 0%,#2563eb 55%,#7c3aed 100%); }
+  .dot-grid { background-image:radial-gradient(rgba(37,99,235,.13) 1px, transparent 1.3px); background-size:22px 22px; }
+  .dot-grid-dark { background-image:radial-gradient(rgba(103,232,249,.14) 1px, transparent 1.3px); background-size:24px 24px; }
+  .glass { background:rgba(255,255,255,.72); border:1px solid rgba(255,255,255,.9); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+  .glass-dark { background:rgba(10,31,68,.55); border:1px solid rgba(103,232,249,.18); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+  .glow { position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none; }
+  .ring-line { position:absolute; border-radius:50%; border:1px dashed rgba(34,211,238,.28); pointer-events:none; }
+
+  /* Nav */
+  #main-nav { transition:background .3s ease, box-shadow .3s ease, padding .3s ease; }
+  #main-nav.scrolled { background:rgba(255,255,255,.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 6px 30px rgba(10,31,68,.08); padding-top:.6rem; padding-bottom:.6rem; }
+  .nav-link { position:relative; color:#13305f; font-weight:500; font-size:.94rem; }
+  .nav-link::after { content:''; position:absolute; left:0; bottom:-6px; width:0; height:2px; border-radius:2px; background:linear-gradient(90deg,#22d3ee,#7c3aed); transition:width .3s ease; }
+  .nav-link:hover::after { width:100%; }
+  #mobile-menu { max-height:0; overflow:hidden; transition:max-height .4s cubic-bezier(.22,1,.36,1); }
+  #mobile-menu.open { max-height:560px; }
+  .burger-line { display:block; width:22px; height:2px; border-radius:2px; background:#0a1f44; transition:transform .3s ease, opacity .3s ease; }
+  #burger.open .l1 { transform:translateY(6px) rotate(45deg); } #burger.open .l2 { opacity:0; } #burger.open .l3 { transform:translateY(-6px) rotate(-45deg); }
+
+  /* Buttons */
+  .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; font-weight:600; color:#fff; border-radius:999px; background:linear-gradient(120deg,#06b6d4 0%,#2563eb 55%,#7c3aed 100%); background-size:160% 100%; box-shadow:0 8px 28px -6px rgba(37,99,235,.55); transition:transform .25s ease, box-shadow .25s ease, background-position .5s ease; }
+  .btn-primary:hover { transform:translateY(-2px); background-position:100% 0; box-shadow:0 14px 36px -8px rgba(124,58,237,.6); }
+  .btn-ghost { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; font-weight:600; border-radius:999px; color:#0a1f44; background:#fff; border:1px solid #d6e5f4; transition:transform .25s ease, border-color .25s ease; }
+  .btn-ghost:hover { transform:translateY(-2px); border-color:#22d3ee; }
+  .btn-light { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; font-weight:600; border-radius:999px; color:#0a1f44; background:#fff; transition:transform .25s ease, box-shadow .25s ease; box-shadow:0 8px 30px -8px rgba(34,211,238,.6); }
+  .btn-light:hover { transform:translateY(-2px); }
+
+  .eyebrow { display:inline-flex; align-items:center; gap:.6rem; font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#0891b2; }
+  .eyebrow::before { content:''; width:8px; height:8px; border-radius:50%; background:#22d3ee; box-shadow:0 0 0 4px rgba(34,211,238,.18); }
+  .eyebrow.dark { color:#67e8f9; }
+
+  /* Hero */
+  .hero-bg { background:#eef5fb; }
+  .hero-img { position:absolute; inset:0 0 0 auto; width:min(78%,1400px); background:url('./assets/hero.webp') center right / cover no-repeat; }
+  .hero-img::before { content:''; position:absolute; inset:0; background:linear-gradient(90deg,#eef5fb 0%,rgba(238,245,251,.94) 22%,rgba(238,245,251,.6) 36%,rgba(238,245,251,0) 56%); }
+  .hero-img::after { content:''; position:absolute; left:0; right:0; bottom:0; height:140px; background:linear-gradient(to bottom,rgba(238,245,251,0),#eef5fb); }
+  @media (max-width:1023px) {
+    .hero-img { position:relative; width:100%; height:300px; margin-top:72px; background-position:62% center; }
+    #main-nav { background:rgba(255,255,255,.85); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    .hero-img::before { background:linear-gradient(180deg,rgba(238,245,251,0) 55%,#eef5fb 100%); }
+    .hero-img::after { display:none; }
+  }
+  .hud { position:absolute; z-index:3; display:flex; align-items:center; gap:.6rem; padding:.6rem .85rem; border-radius:14px; font-size:.78rem; font-weight:600; color:#0a1f44; animation:floaty 7s ease-in-out infinite; box-shadow:0 18px 40px -16px rgba(10,31,68,.35); }
+  .hud .live { width:8px; height:8px; border-radius:50%; background:#22d3ee; animation:pulseDot 2s infinite; }
+
+  /* Question box */
+  .qbox { border-radius:22px; padding:6px; background:linear-gradient(120deg,rgba(34,211,238,.6),rgba(37,99,235,.5),rgba(124,58,237,.55)); box-shadow:0 30px 60px -24px rgba(10,31,68,.45); }
+  .qbox-inner { border-radius:17px; background:#fff; }
+  .qbox textarea { resize:none; outline:none; }
+  .chip { display:inline-flex; align-items:center; gap:.4rem; padding:.45rem .8rem; border-radius:999px; font-size:.8rem; font-weight:500; color:#13305f; background:rgba(255,255,255,.8); border:1px solid #d6e5f4; transition:border-color .2s ease, background .2s ease, transform .2s ease; }
+  .chip:hover { border-color:#22d3ee; background:#fff; transform:translateY(-1px); }
+
+  /* Pipeline (how it works) */
+  .flow-line { stroke-dasharray:6 6; animation:flow 2.4s linear infinite; }
+  .step-node { position:relative; width:64px; height:64px; border-radius:20px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.35rem; background:linear-gradient(135deg,#06b6d4,#2563eb 60%,#7c3aed); box-shadow:0 14px 30px -10px rgba(37,99,235,.6); }
+  .step-node::after { content:''; position:absolute; inset:-7px; border-radius:26px; border:1px solid rgba(34,211,238,.35); }
+
+  /* Boardroom table */
+  .table-wrap { position:relative; width:100%; max-width:460px; aspect-ratio:1/1; margin:0 auto; }
+  .table-disc { position:absolute; left:50%; top:50%; width:58%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle at 50% 40%,rgba(34,211,238,.28),rgba(37,99,235,.12) 55%,rgba(10,31,68,0) 72%); border:1px solid rgba(103,232,249,.35); box-shadow:inset 0 0 60px rgba(34,211,238,.18), 0 0 80px rgba(34,211,238,.15); }
+  .table-orbit { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); border-radius:50%; border:1px dashed rgba(103,232,249,.25); }
+  .seat { position:absolute; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:.3rem; transition:transform .4s ease, filter .4s ease, opacity .4s ease; }
+  .seat img { border-radius:50%; object-fit:cover; box-shadow:0 0 0 3px rgba(255,255,255,.12), 0 10px 24px -8px rgba(0,0,0,.6); transition:box-shadow .35s ease; }
+  .seat .seat-name { font-size:.68rem; font-weight:600; color:rgba(255,255,255,.75); white-space:nowrap; }
+  .seat.dim { opacity:.45; filter:saturate(.6); }
+  .seat.speaking img { box-shadow:0 0 0 3px #22d3ee, 0 0 0 9px rgba(34,211,238,.25), 0 0 40px rgba(34,211,238,.6); }
+  .seat.speaking { transform:translate(-50%,-50%) scale(1.1); }
+  .seat.chair img { box-shadow:0 0 0 3px #a78bfa, 0 0 0 9px rgba(167,139,250,.22); }
+  .seat-svg line { stroke:rgba(103,232,249,.18); stroke-width:1; transition:stroke .35s ease, stroke-width .35s ease; }
+  .seat-svg line.on { stroke:rgba(34,211,238,.9); stroke-width:2; stroke-dasharray:5 5; animation:flow 1.4s linear infinite; }
+
+  .stance { display:inline-flex; align-items:center; gap:.3rem; padding:.18rem .55rem; border-radius:999px; font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+  .stance.for { color:#047857; background:#d1fae5; }
+  .stance.against { color:#b91c1c; background:#fee2e2; }
+  .stance.dissent { color:#6d28d9; background:#ede9fe; }
+  .dark .stance.for { color:#6ee7b7; background:rgba(16,185,129,.15); }
+  .dark .stance.against { color:#fca5a5; background:rgba(239,68,68,.15); }
+  .dark .stance.dissent { color:#c4b5fd; background:rgba(139,92,246,.2); }
+
+  .msg { opacity:0; transform:translateY(12px); transition:opacity .5s ease, transform .5s ease; }
+  .msg.show { opacity:1; transform:none; }
+  .typing span { display:inline-block; width:6px; height:6px; margin:0 2px; border-radius:50%; background:#67e8f9; animation:typing 1.2s infinite; }
+  .typing span:nth-child(2) { animation-delay:.15s } .typing span:nth-child(3) { animation-delay:.3s }
+
+  /* Constellation */
+  .const-wrap { position:relative; width:100%; max-width:620px; aspect-ratio:1/1; margin:0 auto; }
+  .const-av { position:absolute; transform:translate(-50%,-50%); border-radius:50%; padding:3px; background:var(--g,#22d3ee); cursor:pointer; transition:transform .3s ease, box-shadow .3s ease, opacity .3s ease; border:0; }
+  .const-av img { display:block; border-radius:50%; background:#fff; }
+  .const-av:hover, .const-av:focus-visible { transform:translate(-50%,-50%) scale(1.14); outline:none; }
+  .const-av.active { transform:translate(-50%,-50%) scale(1.2); box-shadow:0 0 0 6px rgba(255,255,255,.9), 0 0 0 9px var(--g), 0 16px 40px -10px rgba(10,31,68,.5); z-index:2; }
+  .const-av.faded { opacity:.25; }
+  .const-svg line { stroke:#bcd3eb; stroke-width:1; transition:stroke .3s ease, stroke-width .3s ease, opacity .3s ease; }
+  .const-svg line.on { stroke:var(--g); stroke-width:2.2; stroke-dasharray:5 5; animation:flow 1.6s linear infinite; }
+  .const-svg line.faded { opacity:.2; }
+  .gchip { display:inline-flex; align-items:center; gap:.45rem; padding:.45rem .85rem; border-radius:999px; font-size:.8rem; font-weight:600; color:#13305f; background:#fff; border:1px solid #d6e5f4; transition:all .2s ease; }
+  .gchip .sw { width:10px; height:10px; border-radius:50%; background:var(--g); }
+  .gchip[aria-pressed="true"] { color:#fff; background:#0a1f44; border-color:#0a1f44; }
+
+  /* Blind spots */
+  .scan-wrap { position:relative; overflow:hidden; }
+  .scan-line { position:absolute; left:0; right:0; height:90px; background:linear-gradient(to bottom,rgba(34,211,238,0),rgba(34,211,238,.10),rgba(34,211,238,0)); animation:scan 6s linear infinite; pointer-events:none; }
+
+  /* Documents */
+  .doc-card { position:relative; transition:transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s ease, border-color .4s ease; }
+  .doc-card:hover { transform:translateY(-8px) rotate(-.6deg); box-shadow:0 28px 50px -20px rgba(37,99,235,.45); border-color:#67e8f9; }
+  .doc-card::before { content:''; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%); background-size:200% 100%; opacity:0; transition:opacity .3s ease; pointer-events:none; }
+  .doc-card:hover::before { opacity:1; animation:shimmer 1.2s ease; }
+
+  /* SA orbit */
+  .orbit { position:relative; width:100%; max-width:520px; aspect-ratio:1/1; margin:0 auto; }
+  .orbit-ring { position:absolute; inset:0; border-radius:50%; animation:spin 80s linear infinite; }
+  .orbit-badge { position:absolute; transform:translate(-50%,-50%); }
+  .orbit-badge > span { display:flex; align-items:center; justify-content:center; min-width:76px; height:42px; padding:0 .8rem; border-radius:12px; font-family:Sora,sans-serif; font-weight:700; font-size:.86rem; color:#fff; background:rgba(10,31,68,.85); border:1px solid rgba(103,232,249,.4); box-shadow:0 0 24px rgba(34,211,238,.25); animation:spinRev 80s linear infinite; }
+  .orbit-core { position:absolute; left:50%; top:50%; width:36%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:radial-gradient(circle,#13305f 0%,#0a1f44 70%); border:1px solid rgba(103,232,249,.45); box-shadow:0 0 0 14px rgba(34,211,238,.06), 0 0 0 30px rgba(34,211,238,.04), 0 0 90px rgba(34,211,238,.35); }
+
+  .card-lift { transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
+  .card-lift:hover { transform:translateY(-5px); box-shadow:0 24px 48px -18px rgba(10,31,68,.28); border-color:#a5f3fc; }
+
+  /* Pricing */
+  .plan-featured { background:linear-gradient(160deg,#0a1f44 0%,#13305f 60%,#1f2a6b 100%); }
+  .plan-featured::before { content:''; position:absolute; inset:-1px; border-radius:inherit; padding:1.5px; background:linear-gradient(120deg,#22d3ee,#2563eb,#a78bfa); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
+
+  /* FAQ */
+  details.faq summary { list-style:none; cursor:pointer; }
+  details.faq summary::-webkit-details-marker { display:none; }
+  details.faq .plus { transition:transform .3s ease, background .3s ease, color .3s ease; }
+  details.faq[open] .plus { transform:rotate(45deg); background:#0a1f44; color:#fff; }
+  details.faq[open] { border-color:#a5f3fc; box-shadow:0 18px 40px -22px rgba(37,99,235,.4); }
+
+  #to-top { opacity:0; pointer-events:none; transform:translateY(10px); transition:all .3s ease; }
+  #to-top.show { opacity:1; pointer-events:auto; transform:none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,*::before,*::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+    .reveal { opacity:1; transform:none; }
+  }
+</style>
+<style>.legal h2{font-family:Sora,sans-serif;font-weight:700;font-size:1.35rem;color:#0a1f44;margin:2.2rem 0 .7rem}
+.legal p{color:#1f4580;line-height:1.75;margin:.8rem 0}.legal ul{margin:.8rem 0;padding:0;list-style:none}
+.legal li{position:relative;padding-left:1.6rem;margin:.55rem 0;color:#1f4580;line-height:1.65}
+.legal li::before{content:'';position:absolute;left:.2rem;top:.6rem;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#22d3ee,#7c3aed)}</style>
+</head>
+<body>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-navy focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+
+<!--NAV-->
+<header id="main-nav" class="fixed top-0 inset-x-0 z-50 py-4">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between gap-6">
+    <a href="index.html" class="flex items-center gap-3" aria-label="Accelerate Boardroom home">
+      <img src="./assets/mark-256.png" alt="" class="w-10 h-10 rounded-xl shadow-lg shadow-navy/20">
+      <span class="leading-tight"><span class="block font-display font-bold text-navy text-[1.05rem]">Accelerate Boardroom</span><span class="block text-[.62rem] font-semibold uppercase tracking-[.18em] text-cyan-600">AI advisory board</span></span>
+    </a>
+    <nav aria-label="Main" class="hidden lg:flex items-center gap-8">
+      <a href="index.html#how" class="nav-link">How it works</a>
+      <a href="index.html#board" class="nav-link">The board</a>
+      <a href="index.html#documents" class="nav-link">Documents</a>
+      <a href="index.html#pricing" class="nav-link">Pricing</a>
+      <a href="index.html#faq" class="nav-link">FAQ</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#" data-signup class="btn-primary hidden sm:inline-flex px-5 py-2.5 text-sm">Get started <i class="fas fa-arrow-right text-xs"></i></a>
+      <button id="burger" class="lg:hidden w-11 h-11 rounded-xl bg-white/80 border border-ice-200 flex flex-col items-center justify-center gap-1" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="burger-line l1"></span><span class="burger-line l2"></span><span class="burger-line l3"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="lg:hidden">
+    <div class="mx-5 mt-3 rounded-2xl bg-white shadow-xl shadow-navy/10 border border-ice-200 p-3 flex flex-col">
+      <a href="index.html#how" class="mobile-link px-4 py-3 rounded-xl font-medium text-navy hover:bg-ice">How it works</a>
+      <a href="index.html#board" class="mobile-link px-4 py-3 rounded-xl font-medium text-navy hover:bg-ice">The board</a>
+      <a href="index.html#documents" class="mobile-link px-4 py-3 rounded-xl font-medium text-navy hover:bg-ice">Documents</a>
+      <a href="index.html#pricing" class="mobile-link px-4 py-3 rounded-xl font-medium text-navy hover:bg-ice">Pricing</a>
+      <a href="index.html#faq" class="mobile-link px-4 py-3 rounded-xl font-medium text-navy hover:bg-ice">FAQ</a>
+      <a href="#" data-signup class="btn-primary mt-2 px-5 py-3">Get started</a>
+    </div>
+  </div>
+</header>
+<!--/NAV-->
+
+<main id="main">
+
+<section class="relative pt-36 pb-12 bg-ice overflow-hidden"><div class="dot-grid absolute inset-0 opacity-60"></div>
+<div class="glow w-[480px] h-[480px] bg-cyan-200/50 -right-32 -top-20"></div>
+<div class="relative max-w-3xl mx-auto px-5 lg:px-8"><p class="eyebrow">Draft for legal review</p>
+<h1 class="mt-4 font-display font-bold text-navy text-4xl sm:text-5xl leading-tight">Terms of use</h1></div></section>
+<section class="bg-white py-14 pb-24"><div class="legal max-w-3xl mx-auto px-5 lg:px-8">
+<p>These terms will set out how you may use Accelerate Boardroom, what we provide and what we do not.</p>
+<h2>What the service is</h2>
+<p>Accelerate Boardroom is a software service that produces AI generated guidance and draft business documents. It is not a law firm, a tax practitioner or a registered financial services provider.</p>
+<h2>To be completed after legal review</h2>
+<ul><li>Accounts, eligibility and acceptable use</li><li>Subscriptions, billing and cancellation (pricing is currently indicative)</li><li>Your content and documents you generate</li><li>Limitation of liability and the Consumer Protection Act</li><li>Governing law: Republic of South Africa</li></ul>
+<p class="mt-12"><a href="index.html" class="btn-ghost px-5 py-2.5 text-sm"><i class="fas fa-arrow-left text-xs"></i> Back to home</a></p></div></section>
+
+</main>
+
+<!--FOOTER-->
+<footer class="relative bg-navy-950 text-white/65 pt-20 pb-12 overflow-hidden">
+  <div class="dot-grid-dark absolute inset-0 opacity-50 pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-5">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="./assets/mark-256.png" alt="" class="w-11 h-11 rounded-xl">
+        <span class="font-display font-bold text-white text-lg">Accelerate Boardroom</span>
+      </a>
+      <p class="mt-5 text-sm leading-relaxed max-w-sm">An AI advisory board for South African founders. Ask the board before you bet the business.</p>
+      <a href="#" data-signup class="btn-primary mt-6 px-5 py-2.5 text-sm">Get started <i class="fas fa-arrow-right text-xs"></i></a>
+    </div>
+    <nav class="md:col-span-7 grid grid-cols-2 gap-x-8 gap-y-3 text-sm content-start" aria-label="Footer">
+      <a href="index.html#how" class="hover:text-cyan-300 transition">How it works</a>
+      <a href="terms.html" class="hover:text-cyan-300 transition">Terms of use</a>
+      <a href="index.html#board" class="hover:text-cyan-300 transition">The board</a>
+      <a href="privacy.html" class="hover:text-cyan-300 transition">Privacy (POPIA)</a>
+      <a href="index.html#documents" class="hover:text-cyan-300 transition">Documents</a>
+      <a href="ai-guidance.html" class="hover:text-cyan-300 transition">AI guidance notice</a>
+      <a href="index.html#pricing" class="hover:text-cyan-300 transition">Pricing</a>
+      <a href="index.html#faq" class="hover:text-cyan-300 transition">FAQ</a>
+    </nav>
+  </div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 mt-14 pt-8 border-t border-white/10 grid md:grid-cols-[1fr_auto] gap-4 text-xs text-white/45">
+    <p class="max-w-3xl leading-relaxed">Accelerate Boardroom gives AI guidance, not legal, tax or financial advice. The advisors are AI characters, not real people. Speak to a qualified professional before acting on anything with legal, tax or financial consequences.</p>
+    <p>Accelerate Boardroom is a working name. &copy; 2026</p>
+  </div>
+</footer>
+<button id="to-top" class="fixed right-5 bottom-5 z-40 w-11 h-11 rounded-full grad-bg text-white shadow-lg shadow-navy/30" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<!--/FOOTER-->
+
+<script>
+// ---- Config: where "Ask the board" and "Get started" go. Must be http or https. ----
+var APP_URL = 'http://localhost:3400/signin';
+var QUESTION_MAX = 280;
+
+// Same cleaning as site/lib/signup.ts: strip control chars and angle brackets,
+// collapse whitespace, cap length. The app must still treat q as untrusted.
+function cleanQuestion(raw){
+  return String(raw).replace(/[\u0000-\u001F\u007F-\u009F<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,QUESTION_MAX);
+}
+function signupUrl(q){
+  var u; try { u = new URL(APP_URL); } catch(e) { u = new URL('http://localhost:3400/signin'); }
+  if (u.protocol!=='http:' && u.protocol!=='https:') u = new URL('http://localhost:3400/signin');
+  var c = q ? cleanQuestion(q) : '';
+  if (c) u.searchParams.set('q', c);
+  u.searchParams.set('from','site');
+  return u.toString();
+}
+
+var SEATS = [
+  { id:"facilitator", name:"Fatima Davids", first:"Fatima", role:"Board Facilitator", group:"Chair", line:"Gets the right voices in the room and makes sure someone always says the uncomfortable thing." },
+  { id:"cfo", name:"Charl du Plessis", first:"Charl", role:"Chief Financial Officer", group:"Money and risk", line:"Cash is oxygen. Show me the unit economics in rand before we talk about growth." },
+  { id:"investor", name:"Imran Moosa", first:"Imran", role:"Venture Investor", group:"Money and risk", line:"Can this become big enough to be worth backing?" },
+  { id:"risk", name:"Riyaad Hendricks", first:"Riyaad", role:"Risk Officer", group:"Money and risk", line:"Assume the plan goes ahead. What does it cost when things go wrong, and who pays?" },
+  { id:"devils_advocate", name:"Dumisani Zulu", first:"Dumisani", role:"Devil's Advocate", group:"Money and risk", line:"Assume it is two years from now and this failed. I will tell you why." },
+  { id:"legal", name:"Lindiwe Dlamini", first:"Lindiwe", role:"Legal Advisor", group:"Law and compliance", line:"Get the legal basics right early; fixing them later costs ten times more." },
+  { id:"compliance", name:"Chantal Jacobs", first:"Chantal", role:"B-BBEE and Compliance Advisor", group:"Law and compliance", line:"Your scorecard opens doors your product cannot. Earn it honestly, and never front." },
+  { id:"export", name:"Ebrahim Isaacs", first:"Ebrahim", role:"Export and Trade Advisor", group:"Law and compliance", line:"Selling abroad is a paperwork business before it is a sales business." },
+  { id:"hr", name:"Hlengiwe Ngcobo", first:"Hlengiwe", role:"People and HR Lead", group:"Law and compliance", line:"Your first five hires are your culture. Hire slowly and write it down." },
+  { id:"sales", name:"Sanjay Govender", first:"Sanjay", role:"Head of Sales", group:"Customers and growth", line:"Nothing is real until someone signs and pays. Go and ask for the order." },
+  { id:"marketing", name:"Megan Fourie", first:"Megan", role:"Marketing Lead", group:"Customers and growth", line:"The best product with no distribution loses to a decent product everyone has heard of." },
+  { id:"growth", name:"Gareth Williams", first:"Gareth", role:"Growth and Analytics Lead", group:"Customers and growth", line:"If you cannot measure it, you are guessing. Pick one number and move it every week." },
+  { id:"user_research", name:"Uma Pillay", first:"Uma", role:"User Research Lead", group:"Customers and growth", line:"What people say and what they do are different data. I bring you what they do." },
+  { id:"strategist", name:"Shireen Abrahams", first:"Shireen", role:"Chief Strategist", group:"Building the business", line:"Pick one battlefield you can win, then win it before you widen." },
+  { id:"operations", name:"Olwethu Mthembu", first:"Olwethu", role:"Chief Operating Officer", group:"Building the business", line:"An idea is only as good as your ability to deliver it the same way, every day, at cost." },
+  { id:"product", name:"Priya Naidoo", first:"Priya", role:"Head of Product", group:"Building the business", line:"Fall in love with the customer's problem, not your solution." },
+  { id:"tech", name:"Thabo Mahlangu", first:"Thabo", role:"Technology Architect", group:"Building the business", line:"Buy before you build, build boring, and secure it before the first customer record goes in." },
+  { id:"brand", name:"Bianca van Wyk", first:"Bianca", role:"Brand and Design Lead", group:"Brand, content and partners", line:"People decide whether to trust you in three seconds. Make those seconds count." },
+  { id:"content", name:"Kayla Sithole", first:"Kayla", role:"Content Lead", group:"Brand, content and partners", line:"Tell stories your customers want to share. That earns attention you do not pay for." },
+  { id:"networks", name:"Nomvula Khoza", first:"Nomvula", role:"Networks and Partnerships Lead", group:"Brand, content and partners", line:"The right partner can give you in one meeting what takes years to build alone." }
+];
+var GROUPS = { "Money and risk":"#06b6d4", "Law and compliance":"#8b5cf6", "Customers and growth":"#10b981", "Building the business":"#2563eb", "Brand, content and partners":"#ec4899" };
+function seatById(id){ for (var i=0;i<SEATS.length;i++) if (SEATS[i].id===id) return SEATS[i]; }
+// Every seat has a photo headshot in ./faces/<id>.jpg.
+function faceOr(id){ return './faces/'+id+'.jpg'; }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+(function(){
+  // ---- signup links ----
+  document.querySelectorAll('[data-signup]').forEach(function(a){ a.href = signupUrl(); });
+
+  // ---- nav ----
+  var nav=document.getElementById('main-nav'), toTop=document.getElementById('to-top');
+  function onScroll(){ var y=window.scrollY; nav.classList.toggle('scrolled', y>40); toTop.classList.toggle('show', y>700); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  var burger=document.getElementById('burger'), menu=document.getElementById('mobile-menu');
+  function setMenu(o){ menu.classList.toggle('open',o); burger.classList.toggle('open',o); burger.setAttribute('aria-expanded',o); if(o) nav.classList.add('scrolled'); else onScroll(); }
+  burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+  menu.querySelectorAll('.mobile-link').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  // Same-page anchors: smooth scroll with nav offset
+  document.querySelectorAll('a[href*="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var href=a.getAttribute('href'), i=href.indexOf('#'); if(i<0) return;
+      var page=href.slice(0,i), id=href.slice(i);
+      var here=location.pathname.split('/').pop()||'index.html';
+      if(page && page!==here) return; if(id.length<2) return;
+      var el=document.querySelector(id); if(!el) return;
+      e.preventDefault(); window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-72, behavior:'smooth'});
+    });
+  });
+
+  // ---- reveal ----
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.1, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // ---- question box ----
+  var form=document.getElementById('qform');
+  if(form){
+    var ta=document.getElementById('q'), cnt=document.getElementById('q-count'), err=document.getElementById('q-error');
+    function upd(){ cnt.textContent=ta.value.length+'/'+QUESTION_MAX; if(err.textContent){ err.textContent=''; ta.removeAttribute('aria-invalid'); } }
+    ta.addEventListener('input', upd);
+    ta.addEventListener('keydown', function(e){ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit',{cancelable:true})); } });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var c=cleanQuestion(ta.value);
+      if(c.length<8){ err.textContent='Type your decision in a few words first, or pick an example below.'; ta.setAttribute('aria-invalid','true'); ta.focus(); return; }
+      window.location.assign(signupUrl(c));
+    });
+    document.querySelectorAll('#q-examples .chip').forEach(function(b){ b.addEventListener('click', function(){ ta.value=b.textContent.trim(); upd(); ta.focus(); }); });
+  }
+
+  // ---- illustrative boardroom session ----
+  var table=document.getElementById('table');
+  if(table){
+    var TSEATS=[
+      {id:'facilitator', angle:-90, chair:true},
+      {id:'sales', angle:-150, stances:['for']},
+      {id:'operations', angle:150, stances:['for']},
+      {id:'cfo', angle:-30, stances:['against']},
+      {id:'risk', angle:30, stances:['against','dissent']},
+      {id:'legal', angle:90},
+      {id:'compliance', angle:125},
+      {id:'tech', angle:55}
+    ];
+    var DEBATE=[
+      {id:'sales', stances:['for'], text:'You turned away three corporate lunch orders this month. A second bakkie turns those into revenue.'},
+      {id:'operations', stances:['for'], text:'Your one route is full by 11am. A second vehicle fixes that, if you hire a reliable driver first.'},
+      {id:'cfo', stances:['against'], text:'The instalment is fixed and the corporate orders are not. Show me two months of cash flow with the repayment in it.'},
+      {id:'risk', stances:['against','dissent'], text:'Everyone is talking about revenue. Who pays the instalment if the bakkie is in for repairs for a month?'}
+    ];
+    var lines=document.getElementById('table-lines'), R=44, nodes={};
+    TSEATS.forEach(function(s){
+      var a=s.angle*Math.PI/180, x=50+R*Math.cos(a), y=50+R*Math.sin(a), p=seatById(s.id);
+      var ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+      ln.setAttribute('x1',(50+29*Math.cos(a)).toFixed(2)); ln.setAttribute('y1',(50+29*Math.sin(a)).toFixed(2)); ln.setAttribute('x2',(50+(R-8)*Math.cos(a)).toFixed(2)); ln.setAttribute('y2',(50+(R-8)*Math.sin(a)).toFixed(2)); lines.appendChild(ln);
+      var el=document.createElement('div'); el.className='seat'+(s.chair?' chair':'')+(s.stances?'':' dim');
+      el.style.left=x+'%'; el.style.top=y+'%';
+      el.innerHTML='<img src="./faces/'+s.id+'.jpg" alt="'+esc(p.name+', '+p.role)+'" class="w-[clamp(44px,11vw,64px)] h-[clamp(44px,11vw,64px)]"><span class="seat-name">'+esc(p.first)+'</span>';
+      table.appendChild(el); nodes[s.id]={el:el, ln:ln};
+    });
+    var tr=document.getElementById('transcript'), verdict=document.getElementById('verdict'), timers=[];
+    function stanceHtml(st){ return st.map(function(x){ return '<span class="stance '+x+'">'+(x==='for'?'For':x==='against'?'Against':'Dissent')+'</span>'; }).join(''); }
+    function clearAll(){ timers.forEach(clearTimeout); timers=[]; tr.innerHTML=''; verdict.classList.remove('show'); Object.keys(nodes).forEach(function(k){ nodes[k].el.classList.remove('speaking'); nodes[k].ln.classList.remove('on'); }); }
+    function play(){
+      clearAll();
+      DEBATE.forEach(function(d,i){
+        var p=seatById(d.id);
+        var li=document.createElement('li'); li.className='msg rounded-2xl bg-white/5 border border-white/10 p-4';
+        li.innerHTML='<div class="flex items-center gap-3"><img src="./faces/'+d.id+'.jpg" alt="" class="w-10 h-10 rounded-full object-cover"><div class="min-w-0"><p class="font-semibold text-sm leading-tight">'+esc(p.name)+'</p><p class="text-xs text-white/50">'+esc(p.role)+'</p></div><span class="ml-auto flex gap-1.5 shrink-0">'+stanceHtml(d.stances)+'</span></div><p class="body mt-2.5 text-sm text-white/80 leading-relaxed"><span class="typing"><span></span><span></span><span></span></span></p>';
+        tr.appendChild(li);
+        timers.push(setTimeout(function(){
+          Object.keys(nodes).forEach(function(k){ nodes[k].el.classList.remove('speaking'); nodes[k].ln.classList.remove('on'); });
+          nodes[d.id].el.classList.add('speaking'); nodes[d.id].ln.classList.add('on');
+          li.classList.add('show');
+          timers.push(setTimeout(function(){ li.querySelector('.body').textContent='“'+d.text+'”'; }, 700));
+        }, 400+i*2300));
+      });
+      timers.push(setTimeout(function(){
+        Object.keys(nodes).forEach(function(k){ nodes[k].el.classList.remove('speaking'); nodes[k].ln.classList.remove('on'); });
+        nodes.facilitator.el.classList.add('speaking'); nodes.facilitator.ln.classList.add('on');
+        verdict.classList.add('show');
+        document.getElementById('table-center').innerHTML='<p class="text-[.62rem] font-bold uppercase tracking-[.18em] text-violet-300"><i class="fas fa-gavel mr-1"></i>Recommendation</p><p class="mt-1 text-[.8rem] sm:text-sm font-semibold leading-snug">Take the loan once a signed corporate contract covers the instalment.</p>';
+      }, 400+DEBATE.length*2300));
+    }
+    var played=false;
+    var sio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && !played){ played=true; play(); } }); },{threshold:.35});
+    sio.observe(document.getElementById('session'));
+    document.getElementById('replay').addEventListener('click', function(){ document.getElementById('table-center').innerHTML='<p class="text-[.62rem] font-bold uppercase tracking-[.18em] text-cyan-300">On the table</p><p class="mt-1 text-sm font-semibold leading-snug">SEFA loan, second bakkie</p>'; play(); });
+  }
+
+  // ---- blind spots ----
+  var BLIND=[
+    {checked:'Registered the company with CIPC.', missed:'SARS registers a new company for income tax, but VAT, PAYE and UIF are separate registrations, each with its own trigger.', by:'cfo'},
+    {checked:'The corporate client loved the pitch.', missed:'Their procurement team wants a B-BBEE certificate or sworn affidavit before your first invoice is paid.', by:'compliance'},
+    {checked:'2,000 customers on the WhatsApp list.', missed:'POPIA limits direct marketing to people who consented, or existing customers who were offered an easy way to opt out.', by:'legal'},
+    {checked:'The shop space is perfect and the rent fits.', missed:'The lease: who pays for the fit-out, the yearly escalation, and whether you are signing surety in your own name.', by:'risk'},
+    {checked:'Your first employee starts on Monday.', missed:'A written contract, UIF registration and at least the national minimum wage, before the first payday.', by:'hr'}
+  ];
+  var bl=document.getElementById('blind-list');
+  if(bl) bl.innerHTML=BLIND.map(function(r){ var p=seatById(r.by);
+    return '<li class="grid md:grid-cols-2 gap-3 md:gap-4 rounded-2xl bg-white border border-ice-200 p-3">'
+      +'<div class="flex items-start gap-3 p-3 rounded-xl"><span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0"><i class="fas fa-check text-sm"></i></span><p class="text-navy font-medium pt-1">'+esc(r.checked)+'</p></div>'
+      +'<div class="relative p-3 rounded-xl bg-red-50/70 border border-red-100"><div class="flex items-start gap-3"><span class="w-8 h-8 rounded-full bg-red-100 text-red-500 flex items-center justify-center shrink-0"><i class="fas fa-flag text-sm"></i></span><div><p class="text-navy-600 leading-relaxed">'+esc(r.missed)+'</p><p class="mt-2 flex items-center gap-2 text-xs font-semibold text-navy-500"><img src="'+faceOr(r.by)+'" alt="" class="w-9 h-9 rounded-full object-cover ring-2 ring-white shadow">Raised by '+esc(p.first)+', '+esc(p.role)+'</p></div></div></div></li>';
+  }).join('');
+
+  // ---- constellation ----
+  var cw=document.getElementById('constellation');
+  if(cw){
+    var cl=document.getElementById('const-lines'), ADV=SEATS.slice(1), avs={};
+    ADV.forEach(function(p,i){
+      var a=(-90+i*360/ADV.length)*Math.PI/180, x=50+40*Math.cos(a), y=50+40*Math.sin(a), g=GROUPS[p.group];
+      var ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+      ln.setAttribute('x1',50); ln.setAttribute('y1',50); ln.setAttribute('x2',x.toFixed(2)); ln.setAttribute('y2',y.toFixed(2)); ln.style.setProperty('--g',g); ln.setAttribute('vector-effect','non-scaling-stroke'); cl.appendChild(ln);
+      var b=document.createElement('button'); b.className='const-av'; b.style.left=x+'%'; b.style.top=y+'%'; b.style.setProperty('--g',g); b.dataset.id=p.id;
+      b.setAttribute('aria-label',p.name+', '+p.role);
+      b.innerHTML='<img src="./faces/'+p.id+'.jpg" alt="" class="w-[clamp(38px,9.5vw,64px)] h-[clamp(38px,9.5vw,64px)]">';
+      cw.appendChild(b); avs[p.id]={b:b, ln:ln, p:p};
+    });
+    avs.facilitator={b:document.getElementById('fatima-node'), ln:null, p:SEATS[0]};
+    var idx=0, filter=null;
+    function show(i){
+      idx=(i+SEATS.length)%SEATS.length; var p=SEATS[idx], g=GROUPS[p.group]||'#7c3aed';
+      Object.keys(avs).forEach(function(k){ avs[k].b.classList.toggle('active', k===p.id); if(avs[k].ln) avs[k].ln.classList.toggle('on', k===p.id); });
+      document.getElementById('seat-img').src='./faces/'+p.id+'.jpg';
+      document.getElementById('seat-name').textContent=p.name;
+      document.getElementById('seat-role').textContent=p.role;
+      var gp=document.getElementById('seat-group'); gp.textContent=p.id==='facilitator'?'Chair of every session':p.group; gp.style.color=g;
+      document.getElementById('seat-line').textContent='“'+p.line+'”';
+      document.getElementById('seat-extra').textContent=p.id==='facilitator'?'Fatima does not give advice herself. She picks the seats, keeps the debate honest and sums up with one recommendation.':'Called in by Fatima when a decision touches '+p.group.toLowerCase()+'.';
+      document.getElementById('seat-bar').style.background=p.id==='facilitator'?'linear-gradient(90deg,#a78bfa,#7c3aed)':g;
+      document.getElementById('seat-pos').textContent=(idx+1)+' / '+SEATS.length;
+    }
+    Object.keys(avs).forEach(function(k){ avs[k].b.addEventListener('click', function(){ for(var i=0;i<SEATS.length;i++) if(SEATS[i].id===k) show(i); }); });
+    document.getElementById('seat-prev').addEventListener('click', function(){ show(idx-1); });
+    document.getElementById('seat-next').addEventListener('click', function(){ show(idx+1); });
+    var chips=document.getElementById('group-chips');
+    chips.innerHTML='<button class="gchip" aria-pressed="true" data-g=""><span class="sw" style="--g:linear-gradient(135deg,#22d3ee,#7c3aed)"></span>All 20 seats</button>'+Object.keys(GROUPS).map(function(g){ return '<button class="gchip" aria-pressed="false" data-g="'+esc(g)+'"><span class="sw" style="--g:'+GROUPS[g]+'"></span>'+esc(g)+'</button>'; }).join('');
+    chips.querySelectorAll('.gchip').forEach(function(c){ c.addEventListener('click', function(){
+      filter=c.dataset.g||null;
+      chips.querySelectorAll('.gchip').forEach(function(x){ x.setAttribute('aria-pressed', x===c?'true':'false'); });
+      Object.keys(avs).forEach(function(k){ var on=!filter||avs[k].p.group===filter||k==='facilitator'; avs[k].b.classList.toggle('faded',!on); if(avs[k].ln) avs[k].ln.classList.toggle('faded',!on); });
+      if(filter){ for(var i=0;i<SEATS.length;i++) if(SEATS[i].group===filter){ show(i); break; } } else show(0);
+    }); });
+    show(0);
+  }
+
+  // ---- documents ----
+  var I='#0a1f44', C='#06b6d4', V='#8b5cf6', B='#2563eb';
+  var G={
+    grid:'<rect x="14" y="22" width="15" height="12" rx="2" fill="'+I+'"/><rect x="31" y="22" width="15" height="12" rx="2" fill="'+C+'"/><rect x="14" y="36" width="15" height="12" rx="2" fill="'+C+'" opacity=".55"/><rect x="31" y="36" width="15" height="12" rx="2" fill="'+V+'"/>',
+    canvas:'<rect x="14" y="22" width="32" height="26" rx="2" fill="none" stroke="'+I+'" stroke-width="2"/><path d="M24 22v18M36 22v18M14 40h32M30 40v8" stroke="'+C+'" stroke-width="2"/>',
+    lines:'<rect x="14" y="22" width="20" height="4" rx="2" fill="'+I+'"/><path d="M14 31h32M14 36h32M14 41h24M14 46h28" stroke="'+C+'" stroke-width="2.5" stroke-linecap="round"/>',
+    bars:'<rect x="15" y="34" width="6" height="14" rx="1.5" fill="'+C+'"/><rect x="24" y="26" width="6" height="22" rx="1.5" fill="'+I+'"/><rect x="33" y="38" width="6" height="10" rx="1.5" fill="'+V+'"/><rect x="42" y="31" width="4" height="17" rx="1.5" fill="'+B+'"/>',
+    rings:'<circle cx="30" cy="35" r="13" fill="'+C+'" opacity=".3"/><circle cx="30" cy="35" r="8.5" fill="'+C+'" opacity=".7"/><circle cx="30" cy="35" r="4" fill="'+I+'"/>',
+    road:'<path d="M16 46c6-10 22-2 28-20" fill="none" stroke="'+I+'" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="16" cy="46" r="3" fill="'+C+'"/><path d="M41 22h6v5h-6z" fill="'+V+'"/><path d="M41 22v10" stroke="'+I+'" stroke-width="2"/>',
+    tag:'<path d="M17 24h14l14 14-11 11-17-14z" fill="'+C+'" opacity=".85"/><circle cx="23" cy="30" r="2.6" fill="#fff"/><text x="33" y="42" font-size="10" font-weight="700" fill="'+I+'" font-family="sans-serif">R</text>',
+    chart:'<path d="M14 48h32M14 22v26" stroke="'+I+'" stroke-width="2"/><path d="M17 43l7-6 6 3 7-9 7-5" fill="none" stroke="'+V+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
+    slides:'<rect x="14" y="22" width="22" height="15" rx="2" fill="'+I+'"/><rect x="24" y="30" width="22" height="15" rx="2" fill="'+C+'"/><path d="M28 36h12M28 40h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+    steps:'<rect x="14" y="40" width="10" height="8" rx="1.5" fill="'+C+'" opacity=".55"/><rect x="25" y="32" width="10" height="16" rx="1.5" fill="'+C+'"/><rect x="36" y="24" width="10" height="24" rx="1.5" fill="'+V+'"/>'
+  };
+  var DOCS=[
+    ['SWOT analysis','Strengths, weaknesses, opportunities and threats, grounded in your fact sheet.','grid'],
+    ['Lean Canvas','Your model on one page: problem, customers, offer, channels, costs and revenue.','canvas'],
+    ['One-page business plan','The short version a funder or partner will actually read.','lines'],
+    ['Competitor analysis','Who else your customers could choose, and where you win or lose.','bars'],
+    ['Market sizing','How many customers and rands are realistically within reach.','rings'],
+    ['Go-to-market plan','Who you sell to first, through which channel, in what order.','road'],
+    ['Pricing strategy','Price points in rand, with and without VAT, and the reasoning behind them.','tag'],
+    ['12-month financial projection','Revenue, costs and month-end cash, with every estimate labelled.','chart'],
+    ['Pitch deck outline','Slide by slide: what goes on each one and why.','slides'],
+    ['90-day plan','What to do in days 1 to 30, 31 to 60 and 61 to 90.','steps']
+  ];
+  var dg=document.getElementById('doc-grid');
+  if(dg) dg.innerHTML=DOCS.map(function(d,i){
+    return '<li class="doc-card reveal rounded-3xl bg-white border border-ice-200 p-5 flex flex-col" style="transition-delay:'+((i%5)*.06)+'s">'
+      +'<div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-ice to-cyan-50 flex items-center justify-center"><svg viewBox="0 0 60 60" class="w-16 h-16" aria-hidden="true"><path d="M10 8h30l10 10v34a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z" fill="#fff" stroke="#bcd3eb" stroke-width="1.5"/><path d="M40 8v8a2 2 0 0 0 2 2h8" fill="none" stroke="#bcd3eb" stroke-width="1.5"/>'+G[d[2]]+'</svg></div>'
+      +'<h3 class="mt-5 font-display font-semibold text-navy leading-snug">'+esc(d[0])+'</h3><p class="mt-2 text-sm text-navy-600 leading-relaxed flex-1">'+esc(d[1])+'</p>'
+      +'<p class="mt-4 flex gap-2"><span class="rounded-md bg-blue-50 text-blue-700 px-2 py-0.5 text-[.7rem] font-bold">Word</span><span class="rounded-md bg-red-50 text-red-600 px-2 py-0.5 text-[.7rem] font-bold">PDF</span></p></li>';
+  }).join('');
+  if(dg) dg.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // ---- built for SA ----
+  var SA=[
+    ['R','Rands, not dollars','Prices, costs and projections in rand, with VAT shown where it applies.','cfo'],
+    ['CIPC','Company basics','Company type, directors, annual returns and what the Companies Act expects of you.','legal'],
+    ['SARS','Tax registrations','Income tax, VAT, PAYE, UIF and the skills levy, and when each one starts to apply.','cfo'],
+    ['B-BBEE','Scorecards and tenders','EME affidavits, procurement scorecards, the CSD and why fronting is never worth it.','compliance'],
+    ['POPIA','Customer data','Consent, direct marketing rules, an information officer and what to do after a breach.','legal'],
+    ['BCEA','Hiring people','Contracts, the national minimum wage, UIF, COIDA and how the CCMA works.','hr'],
+    ['ITAC','Selling abroad','SARS Customs, export permits, PPECB and certificates of origin.','export'],
+    ['SEFA','Funding','Loans, grants and incentives from SEFA, the NEF, the IDC and the dtic, and what they ask for.','networks']
+  ];
+  var ring=document.getElementById('orbit-ring');
+  if(ring) SA.forEach(function(s,i){ var a=(-90+i*45)*Math.PI/180; var d=document.createElement('div'); d.className='orbit-badge'; d.style.left=(50+46*Math.cos(a))+'%'; d.style.top=(50+46*Math.sin(a))+'%'; d.innerHTML='<span>'+esc(s[0])+'</span>'; ring.appendChild(d); });
+  var sg=document.getElementById('sa-grid');
+  if(sg){ sg.innerHTML=SA.map(function(s,i){
+    return '<li class="reveal glass-dark rounded-3xl p-6 card-lift" style="transition-delay:'+((i%4)*.06)+'s"><div class="flex items-center justify-between"><span class="font-display font-bold text-xl grad-text-light">'+esc(s[0])+'</span><img src="./faces/'+s[3]+'.jpg" alt="" class="w-9 h-9 rounded-full ring-2 ring-white/10"></div><h3 class="mt-4 font-display font-semibold text-lg text-white">'+esc(s[1])+'</h3><p class="mt-2 text-sm text-white/65 leading-relaxed">'+esc(s[2])+'</p></li>';
+  }).join(''); sg.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); }); }
+
+  // ---- count-up ----
+  var cio=new IntersectionObserver(function(es){ es.forEach(function(e){
+    if(!e.isIntersecting) return; cio.unobserve(e.target);
+    var el=e.target, end=+el.dataset.count, t0=null;
+    function step(t){ if(!t0) t0=t; var p=Math.min((t-t0)/1200,1); el.textContent=Math.round(end*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }); },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+
+  // one FAQ open at a time
+  document.querySelectorAll('details.faq').forEach(function(d){ d.addEventListener('toggle', function(){ if(d.open) document.querySelectorAll('details.faq').forEach(function(o){ if(o!==d) o.open=false; }); }); });
+})();
+</script>
+</body>
+</html>
