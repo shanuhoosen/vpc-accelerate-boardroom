@@ -22,7 +22,7 @@
 tailwind.config = { theme: { extend: {
   colors: {
     navy: { DEFAULT:'#0a1f44', 950:'#040d22', 900:'#071634', 800:'#0a1f44', 700:'#13305f', 600:'#1f4580', 500:'#3a5f9a', 400:'#6a86b5', 300:'#9fb3d4' },
-    cyan: { 50:'#ecfeff', 100:'#cffafe', 200:'#a5f3fc', 300:'#67e8f9', 400:'#22d3ee', 500:'#06b6d4', 600:'#0891b2', 700:'#0e7490' },
+    cyan: { 50:'#ecfeff', 100:'#cffafe', 200:'#a5f3fc', 300:'#67e8f9', 400:'#22d3ee', 500:'#06b6d4', 600:'#0891b2', 700:'#0e7490', 800:'#155e75' },
     violet: { 300:'#c4b5fd', 400:'#a78bfa', 500:'#8b5cf6', 600:'#7c3aed' },
     ice: { DEFAULT:'#f3f8fd', 100:'#e8f1fa', 200:'#d6e5f4', 300:'#bcd3eb' }
   },
@@ -49,9 +49,9 @@ tailwind.config = { theme: { extend: {
   .reveal { opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
   .reveal.in { opacity:1; transform:none; }
 
-  .grad-text { color:#2563eb; }
+  .grad-text { color:#1d4ed8; }
   .grad-text-light { color:#67e8f9; }
-  .grad-bg { background:linear-gradient(120deg,#06b6d4 0%,#2563eb 55%,#7c3aed 100%); }
+  .grad-bg { background:linear-gradient(120deg,#0e7490 0%,#1d4ed8 55%,#6d28d9 100%); }
   .dot-grid { background-image:radial-gradient(rgba(37,99,235,.13) 1px, transparent 1.3px); background-size:22px 22px; }
   .dot-grid-dark { background-image:radial-gradient(rgba(103,232,249,.14) 1px, transparent 1.3px); background-size:24px 24px; }
   .glass { background:rgba(255,255,255,.66); border:1px solid rgba(255,255,255,.7); box-shadow:inset 0 1px 0 rgba(255,255,255,.85); -webkit-backdrop-filter:blur(18px) saturate(170%); backdrop-filter:blur(18px) saturate(170%); }
@@ -74,7 +74,7 @@ tailwind.config = { theme: { extend: {
   #main-nav.scrolled::before { opacity:1; -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%); }
   #main-nav.scrolled::after { opacity:1; }
   #main-nav.scrolled .nav-link { font-weight:600; color:#0a1f44; }
-  .nav-link { position:relative; color:#13305f; font-weight:500; font-size:.94rem; }
+  .nav-link { position:relative; color:#040d22; font-weight:600; font-size:.94rem; }
   .nav-link::after { content:''; position:absolute; left:0; bottom:-6px; width:0; height:2px; border-radius:2px; background:linear-gradient(90deg,#22d3ee,#7c3aed); transition:width .3s ease; }
   #mobile-menu { position:absolute; left:0; right:0; top:100%; visibility:hidden; pointer-events:none; transition:visibility 0s linear .16s; }
   #mobile-menu .sheet { opacity:0; transform:translateY(-6px) scale(.96); transform-origin:top right;
@@ -89,7 +89,7 @@ tailwind.config = { theme: { extend: {
   #burger.open .l1 { transform:translateY(6px) rotate(45deg); } #burger.open .l2 { opacity:0; } #burger.open .l3 { transform:translateY(-6px) rotate(-45deg); }
 
   /* Buttons */
-  .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; font-weight:600; color:#fff; border-radius:999px; background:linear-gradient(120deg,#06b6d4 0%,#2563eb 55%,#7c3aed 100%); background-size:160% 100%; box-shadow:0 8px 28px -6px rgba(37,99,235,.55); transition:transform .25s ease, box-shadow .25s ease, background-position .5s ease; }
+  .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; font-weight:600; color:#fff; border-radius:999px; background:linear-gradient(120deg,#0e7490 0%,#1d4ed8 55%,#6d28d9 100%); background-size:160% 100%; box-shadow:0 8px 28px -6px rgba(37,99,235,.55); transition:transform .25s ease, box-shadow .25s ease, background-position .5s ease; }
   .btn-ghost { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; font-weight:600; border-radius:999px; color:#0a1f44; background:#fff; border:1px solid #d6e5f4; transition:transform .25s ease, border-color .25s ease; }
   .btn-light { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; font-weight:600; border-radius:999px; color:#0a1f44; background:#fff; transition:transform .25s ease, box-shadow .25s ease; box-shadow:0 8px 30px -8px rgba(34,211,238,.6); }
 
@@ -124,8 +124,9 @@ tailwind.config = { theme: { extend: {
   .table-orbit { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); border-radius:50%; border:1px dashed rgba(103,232,249,.25); }
   .seat { position:absolute; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:.3rem; transition:transform .4s ease, filter .4s ease, opacity .4s ease; }
   .seat img { border-radius:50%; object-fit:cover; box-shadow:0 0 0 3px rgba(255,255,255,.12), 0 10px 24px -8px rgba(0,0,0,.6); transition:box-shadow .35s ease; }
-  .seat .seat-name { font-size:.68rem; font-weight:600; color:rgba(255,255,255,.75); white-space:nowrap; }
-  .seat.dim { opacity:.45; filter:saturate(.6); }
+  .seat .seat-name { font-size:.68rem; font-weight:600; color:#fff; white-space:nowrap; }
+  .seat.dim img { opacity:.45; filter:saturate(.6); }
+  .seat.dim .seat-name { color:rgba(255,255,255,.8); }
   .seat.speaking img { box-shadow:0 0 0 3px #22d3ee, 0 0 0 9px rgba(34,211,238,.25), 0 0 40px rgba(34,211,238,.6); }
   .seat.speaking { transform:translate(-50%,-50%) scale(1.1); }
   .seat.chair img { box-shadow:0 0 0 3px #a78bfa, 0 0 0 9px rgba(167,139,250,.22); }
@@ -133,9 +134,9 @@ tailwind.config = { theme: { extend: {
   .seat-svg line.on { stroke:rgba(34,211,238,.9); stroke-width:2; stroke-dasharray:5 5; animation:flow 1.4s linear infinite; }
 
   .stance { display:inline-flex; align-items:center; gap:.3rem; padding:.18rem .55rem; border-radius:999px; font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
-  .stance.for { color:#047857; background:#d1fae5; }
-  .stance.against { color:#b91c1c; background:#fee2e2; }
-  .stance.dissent { color:#6d28d9; background:#ede9fe; }
+  .stance.for { color:#065f46; background:#d1fae5; }
+  .stance.against { color:#991b1b; background:#fee2e2; }
+  .stance.dissent { color:#5b21b6; background:#ede9fe; }
   .dark .stance.for { color:#6ee7b7; background:rgba(16,185,129,.15); }
   .dark .stance.against { color:#fca5a5; background:rgba(239,68,68,.15); }
   .dark .stance.dissent { color:#c4b5fd; background:rgba(139,92,246,.2); }
@@ -244,7 +245,7 @@ tailwind.config = { theme: { extend: {
   <div class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between gap-6">
     <a href="index.html" class="flex items-center gap-3" aria-label="Accelerate Boardroom home">
       <img src="./assets/mark-256.png" alt="" class="w-10 h-10 rounded-xl shadow-lg shadow-navy/20">
-      <span class="leading-tight"><span class="block font-display font-bold text-navy text-[1.05rem]">Accelerate Boardroom</span><span class="block text-[.62rem] font-semibold uppercase tracking-[.18em] text-cyan-600">AI advisory board</span></span>
+      <span class="leading-tight"><span class="block font-display font-bold text-navy text-[1.05rem]">Accelerate Boardroom</span><span class="block text-[.62rem] font-semibold uppercase tracking-[.18em] text-cyan-700">AI advisory board</span></span>
     </a>
     <nav aria-label="Main" class="hidden lg:flex items-center gap-8">
       <a href="index.html#how" class="nav-link">How it works</a>
@@ -449,7 +450,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&a
       DEBATE.forEach(function(d,i){
         var p=seatById(d.id);
         var li=document.createElement('li'); li.className='msg rounded-2xl bg-white/5 border border-white/10 p-4';
-        li.innerHTML='<div class="flex items-center gap-3"><img src="./faces/'+d.id+'.jpg" alt="" class="w-10 h-10 rounded-full object-cover"><div class="min-w-0"><p class="font-semibold text-sm leading-tight">'+esc(p.name)+'</p><p class="text-xs text-white/50">'+esc(p.role)+'</p></div><span class="ml-auto flex gap-1.5 shrink-0">'+stanceHtml(d.stances)+'</span></div><p class="body mt-2.5 text-sm text-white/80 leading-relaxed"><span class="typing"><span></span><span></span><span></span></span></p>';
+        li.innerHTML='<div class="flex items-center gap-3"><img src="./faces/'+d.id+'.jpg" alt="" class="w-10 h-10 rounded-full object-cover"><div class="min-w-0"><p class="font-semibold text-sm leading-tight">'+esc(p.name)+'</p><p class="text-xs text-white/70">'+esc(p.role)+'</p></div><span class="ml-auto flex gap-1.5 shrink-0">'+stanceHtml(d.stances)+'</span></div><p class="body mt-2.5 text-sm text-white/80 leading-relaxed"><span class="typing"><span></span><span></span><span></span></span></p>';
         tr.appendChild(li);
         timers.push(setTimeout(function(){
           Object.keys(nodes).forEach(function(k){ nodes[k].el.classList.remove('speaking'); nodes[k].ln.classList.remove('on'); });
@@ -507,7 +508,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&a
       document.getElementById('seat-img').src='./faces/'+p.id+'.jpg';
       document.getElementById('seat-name').textContent=p.name;
       document.getElementById('seat-role').textContent=p.role;
-      var gp=document.getElementById('seat-group'); gp.textContent=p.id==='facilitator'?'Chair of every session':p.group; gp.style.color=g;
+      var gp=document.getElementById('seat-group'); gp.textContent=p.id==='facilitator'?'Chair of every session':p.group;
       document.getElementById('seat-line').textContent='“'+p.line+'”';
       document.getElementById('seat-extra').textContent=p.id==='facilitator'?'Fatima does not give advice herself. She picks the seats, keeps the debate honest and sums up with one recommendation.':'Called in by Fatima when a decision touches '+p.group.toLowerCase()+'.';
       document.getElementById('seat-bar').style.background=p.id==='facilitator'?'linear-gradient(90deg,#a78bfa,#7c3aed)':g;
@@ -558,7 +559,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&a
     return '<li class="doc-card reveal rounded-3xl bg-white border border-ice-200 p-5 flex flex-col" style="transition-delay:'+((i%5)*.06)+'s">'
       +'<div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-ice to-cyan-50 flex items-center justify-center"><svg viewBox="0 0 60 60" class="w-16 h-16" aria-hidden="true"><path d="M10 8h30l10 10v34a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z" fill="#fff" stroke="#bcd3eb" stroke-width="1.5"/><path d="M40 8v8a2 2 0 0 0 2 2h8" fill="none" stroke="#bcd3eb" stroke-width="1.5"/>'+G[d[2]]+'</svg></div>'
       +'<h3 class="mt-5 font-display font-semibold text-navy leading-snug">'+esc(d[0])+'</h3><p class="mt-2 text-sm text-navy-600 leading-relaxed flex-1">'+esc(d[1])+'</p>'
-      +'<p class="mt-4 flex gap-2"><span class="rounded-md bg-blue-50 text-blue-700 px-2 py-0.5 text-[.7rem] font-bold">Word</span><span class="rounded-md bg-red-50 text-red-600 px-2 py-0.5 text-[.7rem] font-bold">PDF</span></p></li>';
+      +'<p class="mt-4 flex gap-2"><span class="rounded-md bg-blue-50 text-blue-700 px-2 py-0.5 text-[.7rem] font-bold">Word</span><span class="rounded-md bg-red-50 text-red-700 px-2 py-0.5 text-[.7rem] font-bold">PDF</span></p></li>';
   }).join('');
   if(dg) dg.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 
